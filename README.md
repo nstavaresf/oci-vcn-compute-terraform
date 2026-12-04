@@ -51,6 +51,7 @@ This project automates the deployment of the following OCI resources:
 ├── terraform.tfvars.example  # Template for local variable configuration
 ├── .terraform.lock.hcl       # Provider dependency lock file for reproducible runs
 ├── .gitignore                # Excludes local state files, provider binaries, and .tfvars
+├── schema.yaml               # OCI Resource Manager & Marketplace UI
 └── README.md                 # Architecture documentation and deployment guide
 ```
 

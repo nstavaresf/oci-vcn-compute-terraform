@@ -1,0 +1,37 @@
+title: "OCI VCN & Nginx Compute Stack"
+description: "Provisions a public VCN, Internet Gateway, Route Table, Security List (TCP 22/80), and an Oracle Linux 9 Compute instance bootstrapped with Nginx."
+schemaVersion: 1.1.0
+version: "1.0.0"
+locale: "en"
+
+variableGroups:
+  - title: "Target Environment"
+    visible: true
+    variables:
+      - compartment_ocid
+      - region
+
+  - title: "Compute & Access Configuration"
+    visible: true
+    variables:
+      - ssh_public_key
+
+variables:
+  compartment_ocid:
+    type: oci:identity:compartment:id
+    title: "Target Compartment"
+    description: "Compartment where the VCN and Compute resources will be provisioned."
+    required: true
+
+  region:
+    type: oci:identity:region:name
+    title: "OCI Region"
+    description: "Target OCI region identifier (e.g., sa-saopaulo-1, ca-toronto-1)."
+    required: true
+
+  ssh_public_key:
+    type: string
+    title: "SSH Public Key"
+    description: "Public SSH key (ssh-rsa or ssh-ed25519) authorized for the opc user."
+    required: true
+    pattern: "^(ssh-rsa|ssh-ed25519|ecdsa-sha2-nistp256)\\s+[A-Za-z0-9+/=]+.*$"
